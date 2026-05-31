@@ -38,7 +38,7 @@ def style_base_layout():
         @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap');
         @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=Outfit:wght@100..900&display=swap');
         /* Hide Top Bar of streamlit */
-                
+         
             #MainMenu, footer, header{
                 visibility:hidden;
             }
@@ -71,8 +71,8 @@ def style_base_layout():
                 background: #5865F2 !important;
                 color: white !important;
                 padding: 10px 20px !important;
-                border: none !important
-                transition: transform 0.25s easy-in-out !important
+                border: none !important;
+                transition: transform 0.25s easy-in-out !important;
                 }    
             
                 
@@ -81,17 +81,17 @@ def style_base_layout():
                 background: #EB459E !important;
                 color: white !important;
                 padding: 10px 20px !important;
-                border: none !important
-                transition: transform 0.25s easy-in-out !important
+                border: none !important;
+                transition: transform 0.25s easy-in-out !important;
                 }
             
             button[kind="tertiary"]{
                 border-radius: 1.5rem !important;
-                background: black !important;
+                background_color: black !important;
                 color: white !important;
                 padding: 10px 20px !important;
                 border: none !important;
-                transition: transform 0.24s easy-in-out !important
+                transition: transform 0.24s easy-in-out !important;
                 }
 
             button:hover{
