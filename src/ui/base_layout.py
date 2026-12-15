@@ -64,11 +64,38 @@ def style_base_layout():
             h3, h4, p{
                 font-family: 'Outfit',sans-series;
             }
+
+            /* Streamlit st.header()/st.subheader() text */
+            [data-testid="stHeader"] h1,
+            [data-testid="stHeader"] h2,
+            [data-testid="stHeader"] h3,
+            [data-testid="stHeading"] h1,
+            [data-testid="stHeading"] h2,
+            [data-testid="stHeading"] h3{
+                color: black !important;
+            }
+
+            /* Streamlit text inputs */
+            [data-testid="stTextInput"] input,
+            [data-testid="stTextArea"] textarea,
+            [data-testid="stNumberInput"] input{
+                color: white !important;
+                -webkit-text-fill-color: white !important;
+                caret-color: white !important;
+                background: black !important;
+            }
+
+            [data-testid="stTextInput"] input::placeholder,
+            [data-testid="stTextArea"] textarea::placeholder,
+            [data-testid="stNumberInput"] input::placeholder{
+                color: rgba(255, 255, 255, 0.75) !important;
+                -webkit-text-fill-color: rgba(255, 255, 255, 0.75) !important;
+            }
                 
             /* for primary button we don't hve to write kind*/
             button{
                 border-radius: 1.5rem !important;
-                background: #5865F2 !important;
+                background-color: #5865F2 !important;
                 color: white !important;
                 padding: 10px 20px !important;
                 border: none !important;
@@ -78,7 +105,7 @@ def style_base_layout():
                 
             button[kind="secondary"]{
                 border-radius: 1.5rem !important;
-                background: #EB459E !important;
+                background-color: #EB459E !important;
                 color: white !important;
                 padding: 10px 20px !important;
                 border: none !important;
@@ -87,7 +114,7 @@ def style_base_layout():
             
             button[kind="tertiary"]{
                 border-radius: 1.5rem !important;
-                background_color: black !important;
+                background-color: black !important;
                 color: white !important;
                 padding: 10px 20px !important;
                 border: none !important;

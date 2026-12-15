@@ -27,7 +27,6 @@ def teacher_screen():
 def teacher_dashboard():
     teacher_data = st.session_state.teacher_data
 
-    st.subheader(f"""Welcome, {teacher_data['name']}""")
 
     cl1, cl2 = st.columns(2, vertical_alignment='center',gap='xxlarge')
     
@@ -35,6 +34,7 @@ def teacher_dashboard():
         header_dashboard()
 
     with cl2:
+        st.subheader(f"""Welcome, {teacher_data['name']}""")
         if st.button("Logout",type='secondary', key='loginbackbtn' , shortcut="control+backspace"):
             st.session_state['is_logged_in']=False
             del st.session_state.teacher_data
@@ -47,22 +47,24 @@ def teacher_dashboard():
     tab1, tab2, tab3 = st.columns(3)
 
     with tab1:
-        type1 = "primary" if st.session_state.current_teacher_tab == 'take_attendance' else "secondary"
+        type1 = "primary" if st.session_state.current_teacher_tab == 'take_attendance' else "tertiary"
         if st.button('Take Attendance',type=type1,width='stretch',icon=':material/ar_on_you:'):
             st.session_state.current_teacher_tab = 'take_attendance'
             st.rerun()
 
     with tab2:
-        type2 = "primary" if st.session_state.current_teacher_tab == 'manage_subjects' else "secondary"
+        type2 = "primary" if st.session_state.current_teacher_tab == 'manage_subjects' else "tertiary"
         if st.button('Manage subjects',type=type2,width='stretch',icon=':material/book_ribbon:'):
             st.session_state.current_teacher_tab = 'manage_subjects'
             st.rerun()
 
     with tab3:
-        type3 = "primary" if st.session_state.current_teacher_tab == 'attendance_records' else "secondary"
+        type3 = "primary" if st.session_state.current_teacher_tab == 'attendance_records' else "tertiary"
         if st.button('Attendance Record',type=type3, width='stretch',icon=':material/cards_stack:'):
             st.session_state.current_teacher_tab = 'attendance_records'
             st.rerun()
+
+
     st.divider()
 
 
@@ -77,7 +79,32 @@ def teacher_dashboard():
     footer_dashboard()
 
 def teacher_tab_take_attendance():
+    teacher_id = st.session_state.teacher_data['teacher_id']
     st.header('Take AI Attendance')
+
+    if 'attendance_images' not in st.session_state:
+        st.session_state.attendance_images = []
+
+    subjects = get_teacher_subjects(teacher_id)
+
+    if not subjects:
+        st.warning('You havent created any subjects yet! Please create one to begin!')
+        return
+
+    subject_options = {f"{s['name']} - {s['subject_code']}": s['subject_id'] for s in subjects} 
+
+    col1, col2 = st.column([3,1])
+
+    with col1:
+        selected_subject_label = st.selectbox('Select Subject', options=list(subject_options.keys()))  
+
+    with col2:
+        if st.button('Add Photos', type='primary', icon=':material/photo_prints:', width='stretch'):
+            add_photo_dialog()
+
+    selected_subject_id = subject_options[selected_subject_label]
+
+    st.divider()
 
 def teacher_tab_manage_subjects():
     teacher_id = st.session_state.teacher_data['teacher_id']
@@ -190,7 +217,7 @@ def teacher_screen_register():
         header_dashboard()
 
     with cl2:
-        if st.button("Go back tO Home",type='secondary', key='loginbackbtn' , shortcut="control+backspace"):
+        if st.button("Go back to Home",type='secondary', key='loginbackbtn' , shortcut="control+backspace"):
             st.session_state['login_type'] = None
             st.rerun()
     

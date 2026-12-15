@@ -9,7 +9,7 @@ def create_subject_dialog(teacher_id):
     sub_section = st.text_input("Section",placeholder="A")
 
 
-    if st.button("Create Subject Now", type="tertiary", width='stretch'):
+    if st.button("Create Subject Now", type="primary", width='stretch'):
         if sub_id and sub_name and sub_section:
             try:
                 create_subject(sub_id, sub_name, sub_section, teacher_id)
@@ -18,4 +18,4 @@ def create_subject_dialog(teacher_id):
             except Exception as e:
                 st.error(f"Error: {str(e)}")
         else:
-            st.warning("Please fill all the fieldls")
+            st.warning("Please fill all the fields")
