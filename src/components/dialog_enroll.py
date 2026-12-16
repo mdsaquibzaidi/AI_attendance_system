@@ -1,8 +1,8 @@
 import streamlit as st
 from src.database.db import enroll_student_to_subject
 from src.database.config import supabase
-import time
 
+import time
 
 
 @st.dialog("Enroll in Subject")
@@ -22,9 +22,8 @@ def enroll_dialog():
                     st.warning('You are already enrolled in this program')
                 else:
                     enroll_student_to_subject(student_id, subject['subject_id'])
-                    st.success('Successfully enrolled')
+                    st.success('Succesfully enrolled!')
                     time.sleep(1)
                     st.rerun()
-
         else:
-            st.warning('please enter a subject code')
+            st.warning('Please enter a subject code')
