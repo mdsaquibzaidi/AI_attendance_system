@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 # Utilities
+=======
+streamlit
+# Utilies
+>>>>>>> 3c15106042c03f569d1d7983b5212e0068cfb6bb
 
 numpy
 pandas
@@ -15,7 +20,7 @@ bcrypt
 segno
 pillow
 
-streamlit
+
 
 librosa # to load, edit, modify cut in segment, remove noice basically for audio file
 resemblyzer  # to make embedding for esily apply on ml part alos it compare its two embadding r same or not
